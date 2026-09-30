@@ -1,0 +1,93 @@
+{
+  "testedAt": "2026-09-30T06:36:30.714Z",
+  "url": "http://127.0.0.1:4178",
+  "browser": "154.0.8037.57",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "rotation": {
+    "ready": true,
+    "mood": "dawn",
+    "paused": false,
+    "touring": false,
+    "cloudDensity": 0.55,
+    "forestDensity": 0.8,
+    "quality": "auto",
+    "drawCalls": 26,
+    "triangles": 185388,
+    "visibleVoxels": 28325,
+    "trees": 488,
+    "pixelRatio": 1,
+    "fps": 160,
+    "medianFps": 158.73015873017707,
+    "p95FrameMs": 6.300000000001091,
+    "sampleCount": 600,
+    "camera": [
+      -5.9432135173289975,
+      66.94167434684395,
+      -327.24503344966854
+    ],
+    "webgl2": true,
+    "resolution": [
+      1440,
+      900
+    ]
+  },
+  "cloudVeil": 0.102836,
+  "tour": {
+    "ready": true,
+    "mood": "dawn",
+    "paused": false,
+    "touring": true,
+    "cloudDensity": 0.55,
+    "forestDensity": 0.8,
+    "quality": "auto",
+    "drawCalls": 20,
+    "triangles": 184908,
+    "visibleVoxels": 28325,
+    "trees": 488,
+    "pixelRatio": 1,
+    "fps": 160,
+    "medianFps": 161.29032258062622,
+    "p95FrameMs": 6.299999999999272,
+    "sampleCount": 600,
+    "camera": [
+      67.19457165926306,
+      35.734359611299055,
+      77.57324843179595
+    ],
+    "webgl2": true,
+    "resolution": [
+      1440,
+      900
+    ]
+  },
+  "mobile": {
+    "ready": true,
+    "mood": "dawn",
+    "paused": false,
+    "touring": false,
+    "cloudDensity": 0.55,
+    "forestDensity": 0.8,
+    "quality": "auto",
+    "drawCalls": 26,
+    "triangles": 185388,
+    "visibleVoxels": 28325,
+    "trees": 488,
+    "pixelRatio": 1,
+    "fps": 160,
+    "medianFps": 158.73015873015987,
+    "p95FrameMs": 6.300000000000011,
+    "sampleCount": 312,
+    "camera": [
+      450.7184624645887,
+      345.3720000000003,
+      797.2646737799823
+    ],
+    "webgl2": true,
+    "resolution": [
+      390,
+      844
+    ]
+  },
+  "errors": [],
+  "rotationMeets30Fps": true
+}

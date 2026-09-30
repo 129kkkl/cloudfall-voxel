@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eee9dd" />
+    <meta name="description" content="漫步于体素山河之间。一个实时生成的 Three.js 山脉、瀑布与云海世界。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>云瀑之间 · CLOUDFALL</title>
+  </head>
+  <body>
+    <main id="experience">
+      <div id="scene" aria-label="可拖拽旋转的三维体素山脉、瀑布和云海场景"></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div id="cloud-veil" aria-hidden="true"></div>
+
+      <header class="header">
+        <a class="brand" href="./" aria-label="云瀑之间首页">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="m4 33 15-23 10 16 6-10 10 17H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m15 17 4 5 4-5m4 16v9m5-9v6" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span><strong>云瀑之间</strong><small>C L O U D F A L L</small></span>
+        </a>
+        <nav aria-label="场景导航">
+          <button id="nav-overview" class="nav-item active" type="button">自然之境<span>01</span></button>
+          <button id="nav-tour" class="nav-item" type="button">穿云漫游<span>02</span></button>
+          <button id="nav-about" class="nav-item" type="button">关于此境<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8"/></svg></button>
+        </nav>
+        <div class="header-actions">
+          <span class="live-badge"><i></i>实时生成</span>
+          <button id="capture" class="icon-button" title="保存当前画面" aria-label="保存当前画面" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5a2 2 0 0 0-2 2v12h18V7a2 2 0 0 0-2-2h-3l-1-2H9L8 5Z"/><circle cx="12" cy="12" r="4"/></svg></button>
+        </div>
+      </header>
+
+      <aside class="scene-note" aria-label="场景介绍">
+        <span class="eyebrow"><i></i>A LITTLE CLOSER TO NATURE</span>
+        <h1>云起处，<br />山河入梦。</h1>
+        <p>越过林海，循着瀑布的方向，<br />把片刻留在云端。</p>
+        <button id="start-tour" class="tour-button" type="button"><span class="play-icon">▷</span>开始穿云漫游<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <div class="scene-coordinate"><span>一方想象中的山境</span><span>PROCEDURAL WORLD / 01</span></div>
+      </aside>
+
+      <aside id="settings" class="settings" aria-label="场景设置">
+        <button id="settings-toggle" class="settings-heading" aria-expanded="true" type="button"><span><small>MAKE IT YOUR MOMENT</small><strong>此刻的山境</strong></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12 5-5 5 5"/></svg></button>
+        <div class="settings-content">
+          <div class="setting-label">光影时刻<span id="time-label">05:42 · 晨曦</span></div>
+          <div class="moods" role="group" aria-label="光影时刻">
+            <button class="mood selected" data-mood="dawn" type="button" aria-pressed="true"><i class="swatch dawn"></i><span>晨曦</span></button>
+            <button class="mood" data-mood="sunset" type="button" aria-pressed="false"><i class="swatch sunset"></i><span>日落</span></button>
+            <button class="mood" data-mood="blue" type="button" aria-pressed="false"><i class="swatch blue"></i><span>蓝调</span></button>
+          </div>
+          <div class="setting-label"><label for="cloud-density">云海浓度</label><span id="cloud-value">55%</span></div>
+          <input id="cloud-density" type="range" min="0" max="100" value="55" aria-label="云海浓度" />
+          <div class="setting-label forest-label"><label for="forest-density">林海密度</label><span id="forest-value">80%</span></div>
+          <input id="forest-density" type="range" min="15" max="100" value="80" aria-label="林海密度" />
+          <div class="settings-divider"></div>
+          <label class="toggle-row" for="auto-orbit"><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 7a7 7 0 1 0 1 6M16 3v5h-5"/></svg>自动环绕</span><input id="auto-orbit" type="checkbox" checked /><i class="switch" aria-hidden="true"></i></label>
+          <div class="quality-row"><label for="quality">画面质量</label><select id="quality"><option value="auto">自适应</option><option value="high">高画质</option><option value="eco">流畅优先</option></select></div>
+          <button id="reset-view" class="reset-button" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m2 9 7-7 7 7M4 7v8h10V7M7 15v-5h4v5"/></svg>回到初始视角</button>
+        </div>
+      </aside>
+
+      <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24"/><path d="M30 2v7m0 42v7M2 30h7m42 0h7"/><g id="compass-needle"><path class="needle-north" d="m30 13 5 17-5-3-5 3Z"/><path class="needle-south" d="m30 47 5-17-5 3-5-3Z"/></g></svg></div>
+
+      <footer class="footer">
+        <span class="footer-note">用方块，写一首山水诗。<small>CRAFTED WITH THREE.JS</small></span>
+        <div id="interaction-hint" class="interaction-hint"><svg viewBox="0 0 20 24" aria-hidden="true"><rect x="4" y="2" width="12" height="20" rx="6"/><path d="M10 6v5"/></svg><span>拖拽旋转<i>·</i>滚轮缩放</span><span class="hint-separator"></span><button id="pause" aria-label="暂停场景动画" title="暂停场景动画" type="button"><svg id="pause-icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4v10M12 4v10"/></svg></button></div>
+        <div class="render-stats" aria-label="实时渲染信息"><span><i id="fps-dot"></i><b id="fps">—</b> FPS</span><small><span id="voxel-count">—</span> 个体素单元</small></div>
+      </footer>
+
+      <div id="tour-hud" class="tour-hud" hidden><span class="tour-status"><i></i>穿云漫游</span><span id="tour-stage">越过林海</span><div class="tour-track"><i id="tour-progress"></i></div><button id="stop-tour" type="button">结束漫游 <kbd>Esc</kbd></button></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="loading" class="loading"><div class="loading-mark">山</div><span>正在唤醒这片山河</span><small>BUILDING YOUR LITTLE WORLD</small></div>
+      <section id="error" class="error" hidden aria-live="assertive"><h2>暂时无法绘制这片山河</h2><p id="error-message">请在支持 WebGL 2 的浏览器中打开，并启用硬件加速。</p><button id="reload" type="button">重新加载</button></section>
+
+      <dialog id="about-dialog"><button id="close-about" class="dialog-close" type="button" aria-label="关闭场景介绍">×</button><span class="eyebrow">THE WORLD, IN LITTLE BLOCKS</span><h2>一方山水，<br />无穷片刻。</h2><p>这是一片由代码生成的体素山境。岩层逐级堆叠，雪峰从云海中显露；高山溪流越过两道断崖，在林间汇成湖泊。</p><p>拖拽探索每一面山河，或者开启约 32 秒的穿云漫游。晨曦、日落与蓝调，会为同一片山境带来不同的光。</p><div class="about-details"><span>Three.js / WebGL 2</span><span>种子 20260930</span><span>全程序生成 · 无外部素材</span></div></dialog>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
