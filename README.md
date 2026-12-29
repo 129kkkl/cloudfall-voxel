@@ -8,8 +8,9 @@
 
 环境：Node.js 20.19+ 或 22.12+，支持 WebGL 2 的现代浏览器。
 
+在项目根目录打开终端，执行以下命令。
+
 ```powershell
-cd "E:\Aclaw文件\cloudfall-voxel"
 npm install
 npm run dev
 ```
